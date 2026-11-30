@@ -25,13 +25,16 @@ if compiler_name == 'gcc'
     warning(f'GPU not supported for @compiler_name@. Compiling for CPUs instead.')
   endif
 
-  add_project_arguments('-ffixed-line-length-132', language: 'fortran')
+  add_project_arguments('-ffixed-line-length-none', language: 'fortran')
+  add_project_arguments('-ffree-line-length-none', language: 'fortran')
   if sz == 8
     add_project_arguments('-fdefault-real-8', 
                           '-fdefault-double-8',
-                          '-fallow-argument-mismatch',
                           '-march=native',
                           language: 'fortran')
+  endif
+  if compiler.version().version_compare('>=10.0.0')
+    add_project_arguments('-fallow-argument-mismatch', language: 'fortran')
   endif
   extra_adcprep_args = ['-Wno-incompatible-pointer-types']
 
@@ -61,7 +64,7 @@ elif compiler_name == 'intel-llvm'
                         language: 'fortran')
 else 
   #Fallback for nonstandard names
-  flags = ['-ffixed-line-length-132', '-132', f'-r@sz@']
+  flags = ['-ffree-line-length-none','-ffixed-line-length-none', '-none', f'-r@sz@']
   foreach flag : flags
     if compiler.has_argument(flag)
       add_project_arguments(flag, language: 'fortran')
@@ -114,8 +117,17 @@ if get_option('parallel')
 endif
 
 if starpu_dep.found()
-  fargs = ['-DTASKPAR', '-qopenmp']
-  largs = ['-qopenmp']
+  # OpenMP flag differs per compiler: gfortran uses -fopenmp, NVHPC uses -mp,
+  # Intel uses -qopenmp
+  if compiler_name == 'gcc'
+    omp_flag = '-fopenmp'
+  elif compiler_name == 'nvidia_hpc'
+    omp_flag = '-mp'
+  else
+    omp_flag = '-qopenmp'
+  endif
+  fargs = ['-DTASKPAR', omp_flag]
+  largs = [omp_flag]
   if get_option('buildtype') == 'debug'
     if compiler_name == 'intel-llvm'
       if compiler.version().version_compare('<2026.1.0')
