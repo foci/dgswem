@@ -47,3 +47,21 @@ dgswem
 *sbdag*
 *.pal
 
+tests/quarter_annular/fort.15.bak
+tests/quarter_annular/lonestar6
+tests/slopingbeach/fort.14
+tests/slopingbeach/fort.15
+tests/slopingbeach/sh100
+tests/slopingbeach/sh100.15
+tests/slopingbeach/sh100.info
+tests/slopingbeach/shallow100
+tests/slopingbeach/shallow100.15
+tests/slopingbeach/shallow100.info
+tests/slopingbeach/shallow1000
+tests/slopingbeach/shallow1000.15
+tests/slopingbeach/shallow1000.info
+tests/slopingbeach/wd.15
+tests/slopingbeach/Temp/fort.63.bnd.xy
+tests/slopingbeach/Temp/fort.63.edges.001.xy
+tests/slopingbeach/Temp/fort.63.tri
+tests/quarter_annular/fort.14

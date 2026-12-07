@@ -1,7 +1,9 @@
+from dataclasses import dataclass
 import pytest
 import os
 import subprocess
 import glob
+from util import get_physical_cpu_count, strong_scaling_sequence
 
 def dir_path(string):
     if os.path.isdir(string):
@@ -87,4 +89,25 @@ def mpi_aps(monkeypatch):
     monkeypatch.setattr(subprocess, 'run', wrapped_run)
 
     yield
+
+
+@dataclass(frozen=True)
+class StrongScaling:
+    """Strong scaling processor sequence and physical core count."""
+
+    ncpu: int
+    sequence: list[int]
+
+    def __iter__(self):
+        return iter(self.sequence)
+
+    def __len__(self):
+        return len(self.sequence)
+
+
+@pytest.fixture
+def strong_scaling() -> StrongScaling:
+    """Provide the physical CPU count and (ncpu - 2^i) strong scaling sequence."""
+    ncpu = get_physical_cpu_count()
+    return StrongScaling(ncpu=ncpu, sequence=strong_scaling_sequence(ncpu))
 
