@@ -101,6 +101,7 @@ C.......Compute the DG time and DG ramp
          
 C.......Obtain the meteorological forcing
 
+!$acc wait(1)
          IF (NWS.NE.0) CALL MET_FORCING(IT)
         
         IF(NRS.GE.1) THEN
