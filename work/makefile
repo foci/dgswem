@@ -358,7 +358,6 @@ $(O_DIR)wetdry.o                    :  wetdry.F  $(ADC_MOBJ)
 $(O_DIR)LDG_hydro.o                 :  LDG_hydro.F  $(ADC_MOBJ) $(FLUX_MOBJ) $(MSG_MOBJ)
 $(O_DIR)met_forcing.o               :  met_forcing.F  $(ADC_MOBJ) $(WIND_MOBJ) $(OWIWIND_MOBJ)
 $(O_DIR)sta_basis.o                 :  sta_basis.F  $(ADC_MOBJ)
-$(O_DIR)modal2nodal.o               :  modal2nodal.F  $(ADC_MOBJ)
 $(O_DIR)write_output.o              :  write_output.F $(O_DIR)sizes.o
 #Casey 121126: Added the previous lines for modal2nodal.F and write_output.F.
 
