@@ -28,7 +28,6 @@ dgswem_src = files([
 'internal_edge_hydro.F',
 'land_edge_hydro.F',
 'met_forcing.F',
-#'modal2nodal.F',           looks like deprecated file from modal to nodal basis conversion? 
 'nodalattr.F',
 'numerical_flux.F',
 'ocean_edge_hydro.F',

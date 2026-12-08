@@ -101,9 +101,13 @@ C.......Compute the DG time and DG ramp
          
 C.......Obtain the meteorological forcing
 
+!$acc wait(1)
          IF (NWS.NE.0) CALL MET_FORCING(IT)
         
         IF(NRS.GE.1) THEN
+C.........Host loop below updates WSX2/WSY2, which device met forcing
+C.........kernels (async(1)) may still be writing.
+!$acc wait(1)
           IF(TIME_A.GT.RSTIME2) THEN
             RSTIME1=RSTIME2
             RSTIME2=RSTIME2+RSTIMINC
@@ -151,6 +155,9 @@ C.......Compute tidal potential terms
 C.......For non-periodic elevation bcs
 
          IF ((NBFR.EQ.0).AND.(NOPE.GT.0)) THEN
+C.........Host loop below writes ETA2, which device met forcing kernels
+C.........(async(1)) read when directional wind reduction is loaded.
+!$acc wait(1)
            IF (TIME_A.GT.ETIME2) THEN
              ETIME1 = ETIME2
              ETIME2 = ETIME1 + ETIMINC
@@ -320,6 +327,7 @@ C.......Compute the dynamic pressure if flagged
          
 C.......Obtain the meteorological forcing
 
+!$acc wait(1)
          IF (NWS.NE.0) CALL MET_FORCING(IT)
          
 C.......Compute tidal potential terms
