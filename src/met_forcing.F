@@ -757,6 +757,12 @@ C.........Obtain meteorological forcing data
         ENDIF
 
         WTRATIO=(TIME_A - WTIME1)/WTIMINC
+C.......Per-stage time interpolation and drag on the device, queued on
+C.......async(1) so it is ordered before the RHS kernels that read
+C.......WSX2/WSY2/PR2. The host code above (shift + NWS12GET) is safe
+C.......because DG_HYDRO_TIMESTEP waits on queue 1 before MET_FORCING.
+!$acc parallel loop default(present) async(1)
+!$acc& private(WINDX,WINDY,WINDMAG,WDRAGCO)
         DO II = 1,NP
         
 C.........Interpolate in time
