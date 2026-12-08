@@ -28,10 +28,13 @@ def mean_abs_err(xs, ys):
     return np.mean(e)
 
 def last_snapshot(filename):
+    # Skip the free-text title line: its token count varies between cases and
+    # would otherwise shift the parsed columns.
     f = pd.read_csv(filename,
                     sep=r"\s+",
                     lineterminator='\n',
-                    skiprows=0)
+                    skiprows=1,
+                    header=None)
     num_nodes = int(f.iloc[0,1])
     last = f.iloc[-num_nodes:, 1].to_numpy()
     return last, num_nodes

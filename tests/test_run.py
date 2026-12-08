@@ -22,3 +22,11 @@ def test_wetdry_parallel(binpath):
 def test_mass_conservation(binpath):
     run_serial(binpath, "mass_conservation", 1e-3, 1e-7)
 
+
+def test_katrina_owi(binpath):
+    # NWS=12 (OWI basin+region winds). CPU and GPU builds agree bit-for-bit,
+    # so use a tight tolerance to catch races/porting errors in wind forcing.
+    run_serial(binpath, "katrina_owi", 1e-6, 1e-6)
+
+def test_katrina_owi_parallel(binpath):
+    run_parallel(binpath, "katrina_owi", 1e-6, 1e-6)
